@@ -25,6 +25,21 @@
 
     <link rel="stylesheet" href="css/footer.css" type="text/css" media="all">
 
+    <style>
+        /* Clickable careers email: brand green so visitors can tell it is a link.
+           ".mil-soft *" in the theme forces grey on everything inside, so this needs the extra specificity. */
+        .mil-soft a.careers-mail {
+            color: #107b5f;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
+            transition: color 0.2s ease;
+        }
+        .mil-soft a.careers-mail:hover,
+        .mil-soft a.careers-mail:focus-visible { color: #0a5a45; text-decoration-thickness: 2.5px; }
+    </style>
+
     <!-- Favicon -->
     <link rel="icon"  type="image/png" href="img/favicon.png">
 </head>
@@ -102,7 +117,7 @@
 				       			<!-- <li><a href="blog.html">Blog</a></li> -->
 				       			<!-- <li><a href="blog-grid-sidebar.html">Grid With Sidebar</a></li> -->
 				       			
-								    <li><a href="market-activities.html">Market Activities</a></li>
+								    <li><a href="https://qdata.africa">Market Activities</a></li>
 								    <li><a href="blog.html">Blog/News</a></li>
 				       		
 				       		</ul>
@@ -186,7 +201,7 @@
                                  <li>
                                     <div class="mil-up">
                                         <h5 class="mil-mb-15">Want to be part of our team?</h5>
-                                        <p class="mil-text-m mil-soft">Send us an email via careers@apelasset.com.</p>
+                                        <p class="mil-text-m mil-soft">Send us an email via <a href="mailto:careers@apelasset.com" class="careers-mail">careers@apelasset.com</a>.</p>
                                     </div>
                                 </li>
                             </ul>

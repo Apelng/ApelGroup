@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+
+    <title>Apel - Blog</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="description" content="Insights and market updates from Apel Group.">
+    <meta name="author" content="bslthemes" />
+
+    <!-- switzer font css -->
+    <link rel="stylesheet" href="fonts/css/switzer.css" type="text/css" media="all">
+    <!-- font awesome css -->
+    <link rel="stylesheet" href="fonts/css/font-awesome.min.css" type="text/css" media="all">
+    <!-- bootstrap grid css -->
+    <link rel="stylesheet" href="css/plugins/bootstrap-grid.css" type="text/css" media="all">
+    <!-- swiper css -->
+    <link rel="stylesheet" href="css/plugins/swiper.min.css" type="text/css" media="all">
+    <!-- magnific popup -->
+    <link rel="stylesheet" href="css/plugins/magnific-popup.css" type="text/css" media="all">
+    <!-- Apel css -->
+    <link rel="stylesheet" href="css/style.css" type="text/css" media="all">
+    <link rel="stylesheet" href="css/footer.css" type="text/css" media="all">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="icon" href="img/favicon.png" type="image/x-icon">
+
+</head>
+
+<body>
+<style>
+    /* Article body — HTML written in the Apel Admin editor */
+    .post-content { color: rgba(18, 18, 18, .78); font-size: 18px; line-height: 1.85; overflow-wrap: anywhere; }
+    .post-content > * + * { margin-top: 1.1em; }
+    .post-content h1, .post-content h2, .post-content h3, .post-content h4 {
+        color: #121212; line-height: 1.25; margin-top: 1.9em; margin-bottom: .5em;
+    }
+    .post-content h1 { font-size: 34px; }
+    .post-content h2 { font-size: 28px; }
+    .post-content h3 { font-size: 22px; }
+    .post-content h4 { font-size: 19px; }
+    .post-content a { color: rgb(13, 81, 82); text-decoration: underline; text-underline-offset: 3px; }
+    .post-content a:hover { color: #8abf42; }
+    .post-content strong, .post-content b { color: #121212; font-weight: 600; }
+    .post-content ul, .post-content ol { padding-left: 1.5em; }
+    .post-content ul { list-style: disc; }
+    .post-content ol { list-style: decimal; }
+    .post-content li { display: list-item; margin: .35em 0; }
+    .post-content blockquote {
+        border-left: 4px solid #8abf42; margin-left: 0; padding: 4px 0 4px 22px; font-style: italic; color: rgba(18, 18, 18, .65);
+    }
+    .post-content img { display: block; max-width: 100%; height: auto; border-radius: 20px; margin: 1.6em auto; }
+    .post-content hr { border: 0; border-top: 1px solid rgba(18, 18, 18, .12); margin: 2em 0; }
+    .post-content pre { background: #f4f6f5; padding: 16px 20px; border-radius: 14px; overflow: auto; font-size: 15px; line-height: 1.6; }
+    .post-content code { background: #f4f6f5; padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+    .post-content pre code { background: none; padding: 0; }
+    .post-status { text-align: center; padding: 60px 0 100px; color: rgba(18, 18, 18, .6); }
+    .post-status h3 { margin-bottom: 14px; color: #121212; }
+    .post-back { margin-top: 60px; }
+    @media (max-width: 768px) { .post-content { font-size: 17px; } .post-content h2 { font-size: 24px; } }
+</style>
+
+    <!-- wrapper -->
+    <div id="smooth-wrapper" class="mil-wrapper">
+
+        <!-- scroll progress -->
+        <div class="mil-progress-track">
+            <div class="mil-progress"></div>
+        </div>
+        <!-- scroll progress end -->
+
+        <!-- back to top -->
+        <div class="progress-wrap active-progress"></div>
+
+        <div id="site-header" data-active="resources"></div><script src="js/header.js"></script>
+
+        <!-- content -->
+        <div id="smooth-content">
+
+            <!-- banner -->
+            <div class="mil-banner mil-banner-inner mil-dissolve">
+                <div class="container">
+                    <div class="row align-items-center justify-content-center">
+                        <div class="col-xl-8">
+                            <div class="mil-banner-text mil-text-center">
+                                <div class="mil-text-m mil-mb-20" id="postCategory">Blog</div>
+                                <h2 class="mil-mb-60" id="postTitle">&nbsp;</h2>
+                                <ul class="mil-breadcrumbs mil-pub-info mil-center" id="postMeta"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- banner end -->
+
+            <!-- article -->
+            <div class="mil-blog-list mil-p-0-160">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-12" id="postCoverWrap" hidden>
+                            <div class="mil-pub-cover">
+                                <img id="postCover" src="" alt="">
+                            </div>
+                        </div>
+                        <div class="col-xl-9 mil-p-80-80">
+                            <div id="postBody" class="post-content" aria-live="polite">
+                                <p>Loading…</p>
+                            </div>
+                            <div id="postStatus" class="post-status" hidden></div>
+                            <div class="post-back">
+                                <a href="blog.html" class="mil-btn mil-m mil-add-arrow">All posts</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- article end -->
+
+            <div id="site-footer"></div>
+
+        </div>
+        <!-- content end -->
+    </div>
+    <!-- wrapper end -->
+
+    <!-- jquery js -->
+    <script src="js/plugins/jquery.min.js"></script>
+    <!-- swiper js -->
+    <script src="js/plugins/swiper.min.js"></script>
+    <!-- gsap js -->
+    <script src="js/plugins/gsap.min.js"></script>
+    <!-- scroll smoother -->
+    <script src="js/plugins/ScrollSmoother.min.js"></script>
+    <!-- scroll trigger js -->
+    <script src="js/plugins/ScrollTrigger.min.js"></script>
+    <!-- scroll to js -->
+    <script src="js/plugins/ScrollTo.min.js"></script>
+    <!-- magnific -->
+    <script src="js/plugins/magnific-popup.js"></script>
+    <!-- Apel js -->
+    <script src="js/main.js"></script>
+
+    <script type="text/javascript">
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function(){
+            var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+            s1.async=true;
+            s1.src='https://embed.tawk.to/5c34b81b361b3372892f058b/1ii228sma';
+            s1.charset='UTF-8';
+            s1.setAttribute('crossorigin','*');
+            s0.parentNode.insertBefore(s1,s0);
+        })();
+    </script>
+
+    <script type="module">
+        import { getPost, sanitizeToFragment, formatDate, categoryOf, safeUrl } from './js/apel-blog.js';
+
+        const $ = id => document.getElementById(id);
+
+        function refreshLayout() {
+            // the smooth-scroll layer measured the page before the article existed
+            if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        }
+
+        function notFound(message) {
+            document.title = 'Apel - Blog';
+            $('postTitle').textContent = 'Article not found';
+            $('postBody').hidden = true;
+            const status = $('postStatus');
+            status.hidden = false;
+            status.innerHTML = '';
+            const h = document.createElement('h3');
+            h.textContent = message;
+            const p = document.createElement('p');
+            p.textContent = 'It may have been moved or is no longer available.';
+            status.append(h, p);
+            refreshLayout();
+        }
+
+        try {
+            const id = new URLSearchParams(location.search).get('id');
+            const post = await getPost(id);
+            if (!post) {
+                notFound('We couldn’t find that article.');
+            } else {
+                const title = post.title || 'Untitled';
+                document.title = title + ' | Apel Blog';
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc && post.excerpt) metaDesc.setAttribute('content', post.excerpt);
+
+                $('postCategory').textContent = categoryOf(post);
+                $('postTitle').textContent = title;
+
+                // date + remaining tags in the banner
+                const meta = $('postMeta');
+                const bits = [formatDate(post), ...(Array.isArray(post.tags) ? post.tags.slice(1, 4) : [])].filter(Boolean);
+                bits.forEach(text => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.textContent = text;
+                    li.appendChild(a);
+                    meta.appendChild(li);
+                });
+
+                const cover = safeUrl(post.coverImage);
+                if (cover) {
+                    $('postCover').src = cover;
+                    $('postCover').alt = title;
+                    $('postCoverWrap').hidden = false;
+                }
+
+                const body = $('postBody');
+                body.replaceChildren(sanitizeToFragment(post.content));
+                refreshLayout();
+                // images change the height as they load
+                body.querySelectorAll('img').forEach(img => img.addEventListener('load', refreshLayout, { once: true }));
+            }
+        } catch (err) {
+            console.warn('[blog] could not load the article:', err);
+            notFound('This article couldn’t be loaded right now.');
+        }
+    </script>
+
+    <script src="js/footer.js"></script>
+</body>
+
+</html>

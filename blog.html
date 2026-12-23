@@ -137,58 +137,23 @@
             <!-- banner end -->
 
             <!-- blog list -->
+            <style>
+                /* Cards for posts published from Apel Admin */
+                @keyframes blogCardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+                .blog-card-dyn { animation: blogCardIn .45s ease both; }
+                .blog-status { text-align: center; padding: 40px 0 80px; color: rgba(18, 18, 18, .6); }
+                .mil-blog-card .mil-card-cover.is-empty {
+                    background: linear-gradient(135deg, rgb(13, 81, 82) 0%, #1a7a6e 60%, #8abf42 100%);
+                }
+            </style>
             <div class="mil-blog-list mil-p-0-160">
                 <div class="container">
-                    <div class="row">
-
-                        <!-- Blog 1 -->
-                        <div class="col-xl-4 col-md-6">
-                            <a href="/blog/sterling-shares.html" class="mil-blog-card mil-mb-30 mil-up">
-                                <div class="mil-card-cover">
-                                    <img src="/img/blogs/Sterling.jpg" alt="cover" class="mil-scale-img" data-value-1="1" data-value-2="1.2">
-                                </div>
-                                <div class="mil-descr">
-                                    <p class="mil-text-xs mil-accent mil-mb-15">Market Update</p>
-                                    <h4>Suspension of Trading in Sterling Financial Holdings Plc Shares</h4>
-                                </div>
-                            </a>
+                    <!-- Everything in this grid comes from Apel Admin (Websites → Apel Group → Blog):
+                         publish a post there and it appears here. Nothing on this page is hardcoded. -->
+                    <div class="row" id="blogGrid">
+                        <div class="col-12" id="blogStatus">
+                            <p class="blog-status" role="status">Loading latest posts…</p>
                         </div>
-
-                            <!-- Blog21 -->
-                        <div class="col-xl-4 col-md-6">
-                            <a href="/diaspora-investing.html" class="mil-blog-card mil-mb-30 mil-up">
-                                <div class="mil-card-cover">
-                                    <img src="/img/blogs/diaspora.jpg" alt="cover" class="mil-scale-img" data-value-1="1" data-value-2="1.2">
-                                </div>
-                                <div class="mil-descr">
-                                    <p class="mil-text-xs mil-accent mil-mb-15">Investing</p>
-                                    <h4> Investing in the Nigerian Capital Market from Abroad</h4>
-                                </div>
-                            </a>
-                        </div>
-
-                            <!-- Blog 3 -->
-                        <!-- <div class="col-xl-4 col-md-6">
-                            <a href="/dangote-ipo-offer.html" class="mil-blog-card mil-mb-30 mil-up">
-                                <div class="mil-card-cover">
-                                    <img src="/img/blogs/money.webp" alt="cover" class="mil-scale-img" data-value-1="1" data-value-2="1.2">
-                                </div>
-                                <div class="mil-descr">
-                                    <p class="mil-text-xs mil-accent mil-mb-15">Investing</p>
-                                    <h4>Investing in the Dangote Refinery IPO</h4>
-                                </div>
-                            </a>
-                        </div>  -->
-
-                     
-                      
-
-
-                        
-
-                         
-
-                        
                     </div>
                     <!-- <div class="mil-text-center mil-mt-30 mil-up">
                         <a href="#" class="mil-btn mil-m mil-add-arrow">Loads more publications</a>
@@ -237,14 +202,60 @@
   }
 </script>
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getFirestore, collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { getPublishedPosts, postUrl, categoryOf, safeUrl } from './js/apel-blog.js';
 
-  const app = initializeApp({ /* your firebase config */ });
-  const db  = getFirestore(app);
-  // e.g. read gallery:
-  const snap = await getDocs(query(collection(db, "sites", "SITE_ID", "gallery"), orderBy("order")));
-  snap.forEach(doc => console.log(doc.data()));
+  const grid = document.getElementById('blogGrid');
+
+  function card(post) {
+    const col = document.createElement('div');
+    col.className = 'col-xl-4 col-md-6';
+
+    const link = document.createElement('a');
+    link.href = postUrl(post.id);
+    link.className = 'mil-blog-card mil-mb-30 blog-card-dyn';
+
+    const cover = document.createElement('div');
+    cover.className = 'mil-card-cover';
+    const src = safeUrl(post.coverImage);
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      cover.appendChild(img);
+    } else {
+      cover.classList.add('is-empty');
+    }
+
+    const descr = document.createElement('div');
+    descr.className = 'mil-descr';
+    const tag = document.createElement('p');
+    tag.className = 'mil-text-xs mil-accent mil-mb-15';
+    tag.textContent = categoryOf(post);
+    const title = document.createElement('h4');
+    title.textContent = post.title || 'Untitled';
+    descr.append(tag, title);
+
+    link.append(cover, descr);
+    col.appendChild(link);
+    return col;
+  }
+
+  function showStatus(message) {
+    grid.replaceChildren(document.getElementById('blogStatus'));
+    document.querySelector('#blogStatus .blog-status').textContent = message;
+  }
+
+  try {
+    const posts = await getPublishedPosts();
+    if (posts.length) grid.replaceChildren(...posts.map(card));
+    else showStatus('No posts yet — check back soon.');
+  } catch (err) {
+    console.warn('[blog] could not load posts from Apel Admin:', err);
+    showStatus('We couldn’t load the blog right now. Please try again shortly.');
+  }
+  // the smooth-scroll layer measured the page before the posts existed
+  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
 </script>    <script src="../js/footer.js"></script>
 </body>
 
