@@ -44,78 +44,225 @@
         font-family: 'Geist', sans-serif;
         color: #1a1a1a;
       }
-
-      /* ── Sticky tab bar ── */
-      .gal-topbar {
-        position: sticky;
-        top: 0;
-        z-index: 60;
-        background: #fff;
-        border-bottom: 1px solid #e2e8e5;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      }
-      .gal-topbar-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 2rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-      .gal-tabs {
-        display: flex;
-        overflow-x: auto;
-        scrollbar-width: none;
-      }
-      .gal-tabs::-webkit-scrollbar { display: none; }
-
-      .gal-tab {
-        font-size: 12.5px;
-        font-weight: 500;
-        color: #6b7a74;
-        background: none;
-        border: none;
-        padding: 1.1rem 1.25rem;
-        cursor: pointer;
-        white-space: nowrap;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        position: relative;
-        transition: color 0.2s;
-      }
-      .gal-tab::after {
-        content: '';
-        position: absolute;
-        bottom: 0; left: 1.25rem; right: 1.25rem;
-        height: 2.5px;
-        background: #107b5f;
-        border-radius: 2px;
-        transform: scaleX(0);
-        transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
-      }
-      .gal-tab:hover { color: #107b5f; }
-      .gal-tab.active { color: #107b5f; font-weight: 600; }
-      .gal-tab.active::after { transform: scaleX(1); }
-
-      .gal-count {
-        font-size: 12px;
-        color: #9aaba4;
-        white-space: nowrap;
-        padding: 0.5rem 0;
-      }
-
-      /* ── Shared container ── */
       .gal-main {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 2.5rem 2rem 5rem;
+        padding: 3rem 2rem 5rem;
       }
+      .gal-view[hidden] { display: none; }
 
       @keyframes galFadeUp {
         from { opacity:0; transform:translateY(16px); }
         to   { opacity:1; transform:translateY(0); }
       }
+
+      /* ── Toolbar: title + search ── */
+      .gal-toolbar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.25rem 2rem;
+        margin-bottom: 1.25rem;
+      }
+      .gal-title {
+        font-family: 'Instrument Serif', serif;
+        font-weight: 400;
+        font-size: 2.25rem;
+        line-height: 1.1;
+        color: #12201a;
+        margin: 0;
+      }
+      .gal-sub {
+        font-size: 13px;
+        color: #7b8c85;
+        margin: 0.4rem 0 0;
+      }
+      .gal-search {
+        position: relative;
+        width: min(100%, 320px);
+      }
+      .gal-search i {
+        position: absolute;
+        left: 15px; top: 50%;
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: #9aaba4;
+        pointer-events: none;
+      }
+      .gal-search input {
+        width: 100%;
+        height: 44px;
+        padding: 0 16px 0 40px;
+        border: 1px solid #dbe3df;
+        border-radius: 999px;
+        background: #fff;
+        font: 400 14px 'Geist', sans-serif;
+        color: #1a1a1a;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .gal-search input::placeholder { color: #9aaba4; }
+      .gal-search input:focus {
+        border-color: #107b5f;
+        box-shadow: 0 0 0 3px rgba(16,123,95,0.12);
+      }
+
+      /* ── Year chips (wrap onto new rows, never scroll sideways) ── */
+      .gal-years {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 2rem;
+      }
+      .gal-years:empty { display: none; }
+      .gal-chip {
+        height: 34px;
+        padding: 0 16px;
+        border: 1px solid #dbe3df;
+        border-radius: 999px;
+        background: #fff;
+        font: 500 12.5px 'Geist', sans-serif;
+        letter-spacing: 0.3px;
+        color: #50625b;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .gal-chip:hover { border-color: #107b5f; color: #107b5f; }
+      .gal-chip.active { background: #107b5f; border-color: #107b5f; color: #fff; }
+
+      /* ── Album grid ── */
+      .album-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px 24px;
+        padding-top: 10px;
+      }
+      @media (max-width: 1024px) { .album-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 600px)  { .album-grid { grid-template-columns: 1fr; } }
+
+      .album-card {
+        display: block;
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+        /* stacked-photos edge peeking out above the card */
+        box-shadow: 0 -5px 0 -2px #d6e1dc, 0 -9px 0 -4px #e6edea, 0 4px 14px rgba(0,0,0,0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: galFadeUp 0.45s ease both;
+      }
+      .album-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 -6px 0 -2px #c4d4cd, 0 -11px 0 -4px #dde8e3, 0 14px 30px rgba(0,0,0,0.13);
+        color: inherit;
+      }
+      .album-card:focus-visible { outline: 3px solid #107b5f; outline-offset: 3px; }
+
+      .album-cover {
+        position: relative;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        background: #e3ebe7;
+      }
+      .album-cover img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .album-card:hover .album-cover img { transform: scale(1.06); }
+      .album-badge {
+        position: absolute;
+        top: 12px; right: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(12,26,20,0.68);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .album-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 1rem 1.2rem 1.1rem;
+      }
+      .album-name {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #12201a;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .album-meta { font-size: 12.5px; color: #8a9a93; margin: 0.25rem 0 0; }
+      .album-go {
+        flex: none;
+        width: 34px; height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #eaf4f0;
+        color: #107b5f;
+        font-size: 13px;
+        transition: all 0.25s;
+      }
+      .album-card:hover .album-go { background: #107b5f; color: #fff; transform: translateX(3px); }
+
+      /* ── Inside an album ── */
+      .gal-photos-head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem 1.25rem;
+        margin-bottom: 2rem;
+      }
+      .gal-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 18px;
+        border: 1px solid #dbe3df;
+        border-radius: 999px;
+        background: #fff;
+        font: 500 13px 'Geist', sans-serif;
+        color: #107b5f;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .gal-back:hover { background: #107b5f; border-color: #107b5f; color: #fff; }
+      .gal-photos-title { flex: 1 1 260px; min-width: 0; }
+      .gal-photos-title .gal-title { font-size: 2rem; }
+      .gal-select {
+        height: 40px;
+        width: 240px;
+        max-width: 100%;
+        padding: 0 38px 0 16px;
+        border: 1px solid #dbe3df;
+        border-radius: 999px;
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23107b5f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center;
+        -webkit-appearance: none;
+        appearance: none;
+        font: 500 13px 'Geist', sans-serif;
+        color: #33433c;
+        cursor: pointer;
+        text-overflow: ellipsis;
+        outline: none;
+      }
+      .gal-select:focus { border-color: #107b5f; box-shadow: 0 0 0 3px rgba(16,123,95,0.12); }
 
       /* ── Photo grid ── */
       .photo-grid {
@@ -159,8 +306,13 @@
       }
 
       @media (max-width: 640px) {
-        .gal-main { padding: 1.5rem 1rem 3rem; }
-        .gal-topbar-inner { padding: 0 1rem; }
+        .gal-main { padding: 2rem 1rem 3rem; }
+        .gal-title { font-size: 1.85rem; }
+        .gal-search { width: 100%; }
+        .gal-select { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .album-card, .photo-card { animation: none; }
       }
     </style>
 
@@ -241,7 +393,7 @@
 				       			<!-- <li><a href="blog.html">Blog</a></li> -->
 				       			<!-- <li><a href="blog-grid-sidebar.html">Grid With Sidebar</a></li> -->
 				       			
-								    <li><a href="market-activities.html">Market Activities</a></li>
+								    <li><a href="https://qdata.africa" target="_blank" rel="noopener">Market Activities</a></li>
 								    <li><a href="blog.html">Blog/News</a></li>
 				       		
 				       		</ul>
@@ -298,21 +450,42 @@
     </div>
     
     <div class="gal-section">
-
-      <!-- Sticky tab bar -->
-      <div class="gal-topbar">
-        <div class="gal-topbar-inner">
-          <div class="gal-tabs" id="galTabs"></div>
-          <div class="gal-count" id="galCount"></div>
-        </div>
-      </div>
-
       <div class="gal-main">
-        <div class="photo-grid" id="galGrid">
-          <div class="gal-status">Loading gallery…</div>
-        </div>
-      </div>
 
+        <!-- Albums overview -->
+        <section class="gal-view" id="galAlbumsView">
+          <div class="gal-toolbar">
+            <div>
+              <h2 class="gal-title">Albums</h2>
+              <p class="gal-sub" id="galSummary"></p>
+            </div>
+            <label class="gal-search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="galSearch" placeholder="Search albums…" autocomplete="off" aria-label="Search albums">
+            </label>
+          </div>
+          <div class="gal-years" id="galYears" role="group" aria-label="Filter by year"></div>
+          <div class="album-grid" id="albumGrid">
+            <div class="gal-status">Loading gallery…</div>
+          </div>
+        </section>
+
+        <!-- Photos inside one album -->
+        <section class="gal-view" id="galPhotosView" hidden>
+          <div class="gal-photos-head">
+            <button type="button" class="gal-back" id="galBack">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All albums
+            </button>
+            <div class="gal-photos-title">
+              <h2 class="gal-title" id="galAlbumTitle"></h2>
+              <p class="gal-sub" id="galAlbumMeta"></p>
+            </div>
+            <select class="gal-select" id="galSwitch" aria-label="Jump to another album"></select>
+          </div>
+          <div class="photo-grid" id="galGrid"></div>
+        </section>
+
+      </div>
     </div><!-- /.gal-section -->
 
 <script type="module">
@@ -332,38 +505,136 @@
     const db   = getFirestore(app);
     const SITE = 'apel-group';
 
-    const galTabs  = document.getElementById('galTabs');
-    const galCount = document.getElementById('galCount');
-    const galGrid  = document.getElementById('galGrid');
+    const $ = id => document.getElementById(id);
+    const albumsView = $('galAlbumsView'), photosView = $('galPhotosView');
+    const albumGrid  = $('albumGrid'),     galGrid    = $('galGrid');
+    const galSummary = $('galSummary'),    galYears   = $('galYears'), galSearch = $('galSearch');
+    const albumTitle = $('galAlbumTitle'), albumMeta  = $('galAlbumMeta'), albumSwitch = $('galSwitch');
 
-    let allImages = [];
-    let activeTab = null;
+    let albums = [];                    // [{ name, photos, year, cover }]
+    const albumByName = new Map();
+    const filters = { q: '', year: null };
 
-    // ── Render flat photo grid ────────────────────────────────────
-    function renderPhotos() {
-        const pool = activeTab ? allImages.filter(i => i.category === activeTab) : allImages;
-        galCount.textContent = pool.length + ' photo' + (pool.length !== 1 ? 's' : '');
-        galGrid.innerHTML = '';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g,
+        c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-        if (!pool.length) {
-            galGrid.innerHTML = '<div class="gal-status">No images found.</div>';
+    // Cloudinary: ask for a smaller, optimised copy for thumbnails (full size stays in the lightbox)
+    function thumb(url, w) {
+        return /res\.cloudinary\.com\/.+\/image\/upload\//.test(url)
+            ? url.replace('/upload/', `/upload/c_limit,w_${w},q_auto,f_auto/`)
+            : url;
+    }
+    // If the optimised copy fails, fall back to the original, then to the placeholder
+    function withFallback(img, original) {
+        let stage = 0;
+        img.addEventListener('error', () => {
+            if (stage === 0 && img.src !== original) { stage = 1; img.src = original; }
+            else if (stage < 2) { stage = 2; img.src = 'img/placeholder.jpg'; }
+        });
+        return img;
+    }
+
+    // ── Group photos into albums ─────────────────────────────────
+    function buildAlbums(photos) {
+        const map = new Map();
+        photos.forEach(p => {
+            const name = (p.category || '').trim();
+            if (!name || !p.url) return;
+            if (!map.has(name)) map.set(name, { name, photos: [], year: null });
+            const a = map.get(name);
+            a.photos.push(p);
+            const y = Number(p.year);
+            if (y && (!a.year || y > a.year)) a.year = y;
+        });
+        albums = [...map.values()].map(a => ({ ...a, cover: a.photos[0].url }));
+        // newest year first, then A–Z
+        albums.sort((a, b) => (b.year || 0) - (a.year || 0) ||
+            a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+        albumByName.clear();
+        albums.forEach(a => albumByName.set(a.name, a));
+    }
+
+    // ── Albums overview ──────────────────────────────────────────
+    function buildYearChips() {
+        const years = [...new Set(albums.map(a => a.year).filter(Boolean))].sort((a, b) => b - a);
+        galYears.innerHTML = '';
+        if (years.length < 2) return;                 // nothing to filter by
+        const add = (label, year) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'gal-chip' + (filters.year === year ? ' active' : '');
+            b.textContent = label;
+            b.setAttribute('aria-pressed', filters.year === year);
+            b.addEventListener('click', () => { filters.year = year; buildYearChips(); renderAlbums(); });
+            galYears.appendChild(b);
+        };
+        add('All years', null);
+        years.forEach(y => add(String(y), y));
+    }
+
+    function renderAlbums() {
+        const q = filters.q.trim().toLowerCase();
+        const list = albums.filter(a =>
+            (!filters.year || a.year === filters.year) &&
+            (!q || a.name.toLowerCase().includes(q)));
+        const photoTotal = list.reduce((n, a) => n + a.photos.length, 0);
+        galSummary.textContent = `${plural(list.length, 'album')} · ${plural(photoTotal, 'photo')}`;
+        albumGrid.innerHTML = '';
+
+        if (!list.length) {
+            albumGrid.innerHTML = '<div class="gal-status">No albums match your search.</div>';
             return;
         }
+        list.forEach((a, i) => {
+            const card = document.createElement('a');
+            card.className = 'album-card';
+            card.href = '#album=' + encodeURIComponent(a.name);
+            card.style.animationDelay = `${Math.min(i, 12) * 0.04}s`;
+            card.innerHTML = `
+                <div class="album-cover">
+                    <img src="${esc(thumb(a.cover, 700))}" alt="" loading="lazy">
+                    <span class="album-badge"><i class="fa-regular fa-images" aria-hidden="true"></i>${a.photos.length}</span>
+                </div>
+                <div class="album-body">
+                    <div>
+                        <h3 class="album-name">${esc(a.name)}</h3>
+                        <p class="album-meta">${plural(a.photos.length, 'photo')}${a.year ? ' · ' + a.year : ''}</p>
+                    </div>
+                    <span class="album-go"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>`;
+            withFallback(card.querySelector('img'), a.cover);
+            card.addEventListener('click', e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // let "open in new tab" work
+                e.preventDefault();
+                navigate(card.getAttribute('href'));
+            });
+            albumGrid.appendChild(card);
+        });
+    }
 
-        pool.forEach((img, i) => {
+    // ── Photos inside one album ──────────────────────────────────
+    function renderPhotos(album) {
+        albumTitle.textContent = album.name;
+        albumMeta.textContent  = `${plural(album.photos.length, 'photo')}${album.year ? ' · ' + album.year : ''}`;
+        albumSwitch.innerHTML  = albums.map(a =>
+            `<option value="${esc(a.name)}"${a === album ? ' selected' : ''}>${esc(a.name)}</option>`).join('');
+        galGrid.innerHTML = '';
+
+        album.photos.forEach((p, i) => {
             const card = document.createElement('div');
             card.className = 'photo-card';
-            card.style.animationDelay = `${i * 0.03}s`;
+            card.style.animationDelay = `${Math.min(i, 24) * 0.03}s`;
             card.innerHTML = `
-                <a class="photo-card-link image-popup" href="${img.url}">
-                    <img class="photo-card-img" src="${img.url}" alt="" loading="lazy"
-                         onerror="this.onerror=null;this.src='img/placeholder.jpg'">
+                <a class="photo-card-link image-popup" href="${esc(p.url)}"${p.title ? ` title="${esc(p.title)}"` : ''}>
+                    <img class="photo-card-img" src="${esc(thumb(p.url, 600))}" alt="${esc(p.title || album.name)}" loading="lazy">
                 </a>`;
+            withFallback(card.querySelector('img'), p.url);
             galGrid.appendChild(card);
         });
 
-        if (window.jQuery && typeof $.fn.magnificPopup !== 'undefined') {
-            $('#galGrid .image-popup').magnificPopup({
+        if (window.jQuery && window.jQuery.fn.magnificPopup) {
+            window.jQuery('#galGrid .image-popup').magnificPopup({
                 type: 'image',
                 gallery: { enabled: true },
                 zoom: { enabled: true, duration: 300 },
@@ -371,46 +642,55 @@
         }
     }
 
-    // ── Build tabs ────────────────────────────────────────────────
-    function buildTabs() {
-        const cats = [...new Set(allImages.map(i => i.category).filter(Boolean))].sort();
-        galTabs.innerHTML = '';
-
-        const makeTab = (label, cat) => {
-            const btn = document.createElement('button');
-            btn.className = 'gal-tab' + (cat === activeTab ? ' active' : '');
-            btn.textContent = label;
-            btn.addEventListener('click', () => {
-                galTabs.querySelectorAll('.gal-tab').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeTab = cat;
-                renderPhotos();
-            });
-            return btn;
-        };
-
-        cats.forEach((cat, idx) => {
-            if (idx === 0) activeTab = cat;
-            galTabs.appendChild(makeTab(cat, cat));
-        });
+    // ── View switching (hash: #album=<name>) ─────────────────────
+    function currentAlbum() {
+        const m = location.hash.match(/^#album=(.+)$/);
+        if (!m) return null;
+        try { return albumByName.get(decodeURIComponent(m[1])) || null; } catch { return null; }
+    }
+    function route() {
+        const album = currentAlbum();
+        albumsView.hidden = !!album;
+        photosView.hidden = !album;
+        if (album) renderPhotos(album);
+        document.title = (album ? album.name + ' – ' : '') + 'Apel - Gallery';
+    }
+    // Bring the gallery back into view, just below the fixed header
+    function scrollToTop() {
+        const header = document.querySelector('.mil-top-panel');
+        const offset = header ? header.getBoundingClientRect().bottom : 0;
+        const y = document.querySelector('.gal-section').getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+    function navigate(hash) {
+        history.pushState(null, '', hash || (location.pathname + location.search));
+        route();
+        scrollToTop();
     }
 
-    // ── Boot ──────────────────────────────────────────────────────
+    // ── Wiring ───────────────────────────────────────────────────
+    $('galBack').addEventListener('click', () => navigate(''));
+    albumSwitch.addEventListener('change', () => navigate('#album=' + encodeURIComponent(albumSwitch.value)));
+    galSearch.addEventListener('input', () => { filters.q = galSearch.value; renderAlbums(); });
+    window.addEventListener('popstate', () => { route(); scrollToTop(); });
+
+    // ── Boot ─────────────────────────────────────────────────────
     async function loadGallery() {
         const snap = await getDocs(query(collection(db, 'sites', SITE, 'gallery'), orderBy('order', 'asc')));
-        allImages  = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        buildAlbums(snap.docs.map(d => ({ id: d.id, ...d.data() })));
 
-        if (!allImages.length) {
-            galGrid.innerHTML = '<div class="gal-status">No gallery images yet.</div>';
+        if (!albums.length) {
+            albumGrid.innerHTML = '<div class="gal-status">No gallery images yet.</div>';
             return;
         }
-        buildTabs();
-        renderPhotos();
+        buildYearChips();
+        renderAlbums();
+        route();
     }
 
     loadGallery().catch(err => {
         console.error(err);
-        galGrid.innerHTML = '<div class="gal-status" style="color:#c00">Gallery failed to load.</div>';
+        albumGrid.innerHTML = '<div class="gal-status" style="color:#c00">Gallery failed to load.</div>';
     });
 </script>
     <!-- wrapper end -->

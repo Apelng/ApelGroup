@@ -51,7 +51,7 @@
           <a>Resources</a>
           <ul>
             <li><a href="${root}gallery.html">Photo Gallery</a></li>
-            <li><a href="${root}market-activities.html">Market Activities</a></li>
+            <li><a href="https://qdata.africa" target="_blank" rel="noopener">Market Activities</a></li>
             <li><a href="${root}blog.html">Blog/News</a></li>
           </ul>
         </li>
