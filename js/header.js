@@ -40,11 +40,11 @@
         <li${cls('business', 'mil-has-children')}>
           <a>Our Business</a>
           <ul>
-            <li><a href="https://asset.apel.com.ng" target="_blank">Equities Trading</a></li>
-            <li><a href="https://asset.apel.com.ng" target="_blank">Corporate Finance</a></li>
-            <li><a href="https://trust.apel.com.ng" target="_blank">Trusteeship</a></li>
-            <li><a href="https://wealth.apel.com.ng" target="_blank">Fund Management</a></li>
-            <li><a href="https://registrars.apel.com.ng" target="_blank">Registrarship</a></li>
+            <li><a href="https://asset.apel.com.ng" target="_blank" rel="noopener">Equities Trading</a></li>
+            <li><a href="https://asset.apel.com.ng" target="_blank" rel="noopener">Corporate Finance</a></li>
+            <li><a href="https://trust.apel.com.ng" target="_blank" rel="noopener">Trusteeship</a></li>
+            <li><a href="https://wealth.apel.com.ng" target="_blank" rel="noopener">Fund Management</a></li>
+            <li><a href="https://registrars.apel.com.ng" target="_blank" rel="noopener">Registrarship</a></li>
           </ul>
         </li>
         <li${cls('resources', 'mil-has-children')}>

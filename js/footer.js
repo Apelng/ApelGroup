@@ -72,7 +72,7 @@
         <h6 class="footer-newsletter-heading">Newsletter</h6>
         <form class="footer-newsletter-form"
               action="https://apel.us7.list-manage.com/subscribe/post?u=3df448c5e12a0c1bb03f6fbc6&amp;id=a9bbef17bd&amp;f_id=006081e4f0"
-              method="post" target="_blank">
+              method="post" target="_blank" rel="noopener">
           <input type="email" name="EMAIL" placeholder="Your email address" required>
           <button type="submit">Subscribe</button>
           <div aria-hidden="true" style="position:absolute;left:-5000px;">
@@ -91,12 +91,12 @@
       </div>
       <div class="footer-bottom-center">
         <div class="footer-social">
-          <a href="https://facebook.com/Apelng" class="footer-social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://youtube.com/@Apelng" class="footer-social-icon" target="_blank"><i class="fab fa-youtube"></i></a>
-          <a href="https://instagram.com/Apelng" class="footer-social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href="https://tiktok.com/@Apelng" class="footer-social-icon" target="_blank"><i class="fab fa-tiktok"></i></a>
-          <a href="https://linkedin.com/company/Apelng" class="footer-social-icon" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://twitter.com/Apelng" class="footer-social-icon" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://facebook.com/Apelng" class="footer-social-icon" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://youtube.com/@Apelng" class="footer-social-icon" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+          <a href="https://instagram.com/Apelng" class="footer-social-icon" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+          <a href="https://tiktok.com/@Apelng" class="footer-social-icon" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
+          <a href="https://linkedin.com/company/Apelng" class="footer-social-icon" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://twitter.com/Apelng" class="footer-social-icon" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
         </div>
         <div class="footer-legal">
           <p>APEL is registered and regulated by the Securities and Exchange Commission, Nigeria.</p>
