@@ -1,25 +1,37 @@
-// Load environment variables
+// Netlify function: website "Contact Us" form -> email to the team.
+// Local dev (`netlify dev`) reads credentials from ../../.env; in production
+// they come from the Netlify environment (EMAIL_USER / EMAIL_PASS).
 if (process.env.NETLIFY_DEV === 'true') {
-    require('dotenv').config({ path: '../../.env' });
+    try {
+        require('dotenv').config({ path: '../../.env' });
+    } catch (e) {
+        /* dotenv is optional */
+    }
 }
 
 const nodemailer = require('nodemailer');
 
+const RECIPIENTS = 'customercare@apelasset.com, registrars@apelasset.com';
+const LIMITS = { name: 100, email: 254, phone: 40, message: 5000 };
+const MAX_BODY_BYTES = 16 * 1024;
 
+const escapeHtml = (value = '') =>
+    String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 
-const transporter = nodemailer.createTransport({
-    service: "Gmail",
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-  });
-  
+const EMAIL_RE = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
-// Email template
+const respond = (statusCode, body) => ({
+    statusCode,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    body: JSON.stringify(body)
+});
+
+// Email template (every value is escaped: visitors control all of it)
 const createEmailTemplate = (data) => `
 <html>
     <head>
@@ -35,122 +47,103 @@ const createEmailTemplate = (data) => `
         <div class="container">
             <h2 class="header">New Contact Us Submission</h2>
             <div class="details">
-                <p><span class="label">Name:</span> ${data.name}</p>
-                <p><span class="label">Email:</span> ${data.email}</p>
-                <p><span class="label">Phone:</span> ${data.phone}</p>
-                <p><span class="label">Message:</span><br>${data.message}</p>
+                <p><span class="label">Name:</span> ${escapeHtml(data.name)}</p>
+                <p><span class="label">Email:</span> ${escapeHtml(data.email)}</p>
+                <p><span class="label">Phone:</span> ${escapeHtml(data.phone)}</p>
+                <p><span class="label">Message:</span><br>${escapeHtml(data.message).replace(/\r?\n/g, '<br>')}</p>
             </div>
         </div>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-<script>
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", user => {
-      if (!user) {
-        window.netlifyIdentity.on("login", () => {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
-</script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getFirestore, collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-  const app = initializeApp({ /* your firebase config */ });
-  const db  = getFirestore(app);
-  // e.g. read gallery:
-  const snap = await getDocs(query(collection(db, "sites", "SITE_ID", "gallery"), orderBy("order")));
-  snap.forEach(doc => console.log(doc.data()));
-</script></body>
+    </body>
 </html>
 `;
 
-// app.post('/send-email', async (req, res) => {
-//     try {
-//         console.log('Received data:', req.body); // Add this for debugging
-        
-//         // Destructure with default values to avoid undefined
-//         const { 
-//             name = "Not provided", 
-//             email = "Not provided", 
-//             phone = "Not provided", 
-//             message = "Not provided" 
-//         } = req.body;
+// A browser on another website must not be able to drive this form. Requests
+// without an Origin header (non-browser clients) are let through: we cannot
+// stop those here, but validation and escaping below still apply to them.
+const sameOrigin = (headers) => {
+    const origin = headers.origin;
+    if (!origin) return true;
+    try {
+        return new URL(origin).host === headers.host;
+    } catch (e) {
+        return false;
+    }
+};
 
-//         // Validate required fields
-//         if (!email || !message) {
-//             return res.status(400).json({ 
-//                 error: 'Email and message are required fields' 
-//             });
-//         }
+// Returns { data } with cleaned fields, or { error } with a message safe to show.
+const validate = (body) => {
+    const src = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
+    const out = {};
+    for (const key of ['name', 'email', 'phone', 'message']) {
+        const raw = src[key];
+        if (raw === undefined || raw === null || raw === '') {
+            out[key] = '';
+            continue;
+        }
+        if (typeof raw !== 'string') return { error: `Invalid ${key}` };
+        out[key] = raw.trim();
+        if (out[key].length > LIMITS[key]) return { error: `${key} is too long` };
+    }
+    if (!out.email || !out.message) return { error: 'Email and message are required fields' };
+    if (!EMAIL_RE.test(out.email)) return { error: 'Please provide a valid email address' };
+    // Single-line fields must never carry line breaks (header injection).
+    for (const key of ['name', 'phone']) out[key] = out[key].replace(/[\r\n\u2028\u2029]+/g, ' ');
+    return { data: out };
+};
 
-//         const mailOptions = {
-//             from: `"Contact Us" <${process.env.EMAIL_USER}>`,
-//             to: 'customercare@apelasset.com, registrars@apelasset.com',
-//             subject: 'New Contact Us Submission',
-//             html: createEmailTemplate({ name, email, phone, message }),
-//             replyTo: email
-//         };
-
-//         await transporter.sendMail(mailOptions);
-//         res.status(200).json({ message: 'Email sent successfully' });
-//     } catch (error) {
-//         console.error('Error sending email:', error);
-//         res.status(500).json({ error: 'Error sending email' });
-//     }
-// });
-
-// netlify/functions/send-email.js
-
-exports.handler = async (event, context) => {
-     
+exports.handler = async (event) => {
     // Only allow POST requests
     if (event.httpMethod !== 'POST') {
-        return {
-            statusCode: 405,
-            body: JSON.stringify({ error: 'Method Not Allowed' })
-        };
+        return respond(405, { error: 'Method Not Allowed' });
     }
 
-    try {
-        const data = JSON.parse(event.body);
-        
-        // Validate required fields
-        if (!data.email || !data.message) {
-            return {
-                statusCode: 400,
-                body: JSON.stringify({ error: 'Email and message are required fields' })
-            };
-        }
+    if (!sameOrigin(event.headers || {})) {
+        return respond(403, { error: 'Forbidden' });
+    }
 
+    const { EMAIL_USER, EMAIL_PASS } = process.env;
+    if (!EMAIL_USER || !EMAIL_PASS) {
+        console.error('Missing EMAIL_USER or EMAIL_PASS environment variable');
+        return respond(500, { error: 'Email service is not configured' });
+    }
+
+    const raw = event.isBase64Encoded
+        ? Buffer.from(event.body || '', 'base64').toString('utf8')
+        : event.body || '';
+    if (Buffer.byteLength(raw, 'utf8') > MAX_BODY_BYTES) {
+        return respond(413, { error: 'Request too large' });
+    }
+
+    let body;
+    try {
+        body = JSON.parse(raw || '{}');
+    } catch (e) {
+        return respond(400, { error: 'Invalid JSON body' });
+    }
+
+    const { data, error } = validate(body);
+    if (error) return respond(400, { error });
+
+    try {
         const transporter = nodemailer.createTransport({
-            service: "Gmail",
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS
-            }
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
+            auth: { user: EMAIL_USER, pass: EMAIL_PASS }
         });
 
-        const mailOptions = {
-            from: `"Contact Us" <${process.env.EMAIL_USER}>`,
-            to: 'customercare@apelasset.com, registrars@apelasset.com',
+        await transporter.sendMail({
+            from: `"Contact Us" <${EMAIL_USER}>`,
+            to: RECIPIENTS,
             subject: 'New Contact Us Submission',
             html: createEmailTemplate(data),
             replyTo: data.email
-        };
+        });
 
-        await transporter.sendMail(mailOptions);
-        
-        return {
-            statusCode: 200,
-            body: JSON.stringify({ message: 'Email sent successfully' })
-        };
-    } catch (error) {
-        console.error('Error:', error);
-        return {
-            statusCode: 500,
-            body: JSON.stringify({ error: 'Error sending email' })
-        };
+        return respond(200, { message: 'Email sent successfully' });
+    } catch (err) {
+        // Visible in Netlify > Functions > send-email > logs (no visitor data logged)
+        console.error('sendMail failed:', err.code, err.responseCode, err.message);
+        return respond(500, { error: 'Error sending email' });
     }
 };
